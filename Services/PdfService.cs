@@ -6,14 +6,23 @@ using PdfForge.Models;
 
 namespace PdfForge.Services;
 
+/// <summary>
+/// Core PDF operations: page counting, document saving, and page rendering.
+/// </summary>
 public class PdfService
 {
+    /// <summary>
+    /// Returns the number of pages in a PDF file.
+    /// </summary>
     public int GetPageCount(string path)
     {
         var bytes = File.ReadAllBytes(path);
         return Conversion.GetPageCount(bytes, null);
     }
 
+    /// <summary>
+    /// Saves a collection of page items to a new PDF file, applying per-page rotations.
+    /// </summary>
     public void Save(IReadOnlyList<PageItem> pages, string outputPath)
     {
         var doc = new PdfDocument();
@@ -54,6 +63,9 @@ public class PdfService
         }
     }
 
+    /// <summary>
+    /// Renders a single PDF page to a PNG byte array at the specified DPI.
+    /// </summary>
     public byte[] RenderPageToPng(string path, int pageIndex, double dpi)
     {
         var bytes = File.ReadAllBytes(path);
